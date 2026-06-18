@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fact_map.schema.json",
+  "title": "Visualizer fact map",
+  "type": "object",
+  "required": ["facts"],
+  "properties": {
+    "source_files": { "type": "array" },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fact_id", "claim_type", "text", "source_file", "source_lines"],
+        "properties": {
+          "fact_id": { "type": "string", "pattern": "^F[0-9]{3,}$" },
+          "claim_type": {
+            "enum": [
+              "definition",
+              "paper_result",
+              "source_claim",
+              "synthesis",
+              "hypothesis",
+              "limitation",
+              "open_question",
+              "reference"
+            ]
+          },
+          "text": { "type": "string" },
+          "source_file": { "type": "string" },
+          "source_lines": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "integer" }
+          },
+          "citations": { "type": "array", "items": { "type": "string" } },
+          "confidence": { "enum": ["source-supported", "uncertain", "needs-review"] }
+        }
+      }
+    }
+  }
+}

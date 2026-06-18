@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Local/generated presentation artifacts
+/presentations/
+!examples/outputs/
+!examples/outputs/**
+visualizer.config.json
+/source/
+/format/
+examples/*.html
+results/
+figures/
+
+# Local OpenCode dependencies and private memory
+.opencode/node_modules/
+.opencode/package.json
+.opencode/package-lock.json
+.opencode/bun.lock
+.opencode/.gitignore
+/agent-wiki/
+
+# OS/editor
+.DS_Store
+*.swp
+*.swo

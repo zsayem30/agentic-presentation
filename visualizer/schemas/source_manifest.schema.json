@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source_manifest.schema.json",
+  "title": "Visualizer source manifest",
+  "type": "object",
+  "required": ["run_id", "config_path", "source_files"],
+  "properties": {
+    "run_id": { "type": "string" },
+    "config_path": { "type": "string" },
+    "created_at": { "type": "string" },
+    "source_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "line_count", "char_count"],
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string" },
+          "line_count": { "type": "integer" },
+          "char_count": { "type": "integer" },
+          "frontmatter": { "type": "object" }
+        }
+      }
+    }
+  }
+}

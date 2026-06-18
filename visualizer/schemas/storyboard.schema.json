@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "storyboard.schema.json",
+  "title": "Visualizer storyboard",
+  "type": "object",
+  "required": ["deck", "slides"],
+  "properties": {
+    "deck": {
+      "type": "object",
+      "required": ["title", "audience"],
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "audience": { "type": "string" },
+        "duration_minutes": { "type": "integer" },
+        "source_files": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["slide_id", "slide_number", "slide_type", "title", "takeaway", "layout"],
+        "properties": {
+          "slide_id": { "type": "string", "pattern": "^S[0-9]{2,}$" },
+          "slide_number": { "type": "integer", "minimum": 1 },
+          "slide_type": {
+            "enum": [
+              "title",
+              "section",
+              "concept",
+              "definition",
+              "equation",
+              "comparison",
+              "process",
+              "diagram",
+              "evidence",
+              "limitation",
+              "summary",
+              "references",
+              "appendix"
+            ]
+          },
+          "section": { "type": "string" },
+          "title": { "type": "string" },
+          "takeaway": { "type": "string" },
+          "body": { "type": "array", "items": { "type": "string" } },
+          "equations": { "type": "array", "items": { "type": "string" } },
+          "citations": { "type": "array", "items": { "type": "string" } },
+          "source_fact_ids": { "type": "array", "items": { "type": "string" } },
+          "visual_ref": { "type": "string" },
+          "layout": {
+            "enum": ["title", "section", "single", "two-column", "figure-right", "full-figure", "cards", "table", "quote"]
+          },
+          "speaker_notes": { "type": "string" }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

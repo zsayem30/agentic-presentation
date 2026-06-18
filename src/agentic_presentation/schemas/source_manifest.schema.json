@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source_manifest.schema.json",
+  "title": "Visualizer source manifest",
+  "type": "object",
+  "required": ["run_id", "config_path", "source_files"],
+  "additionalProperties": true
+}

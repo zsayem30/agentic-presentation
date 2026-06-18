@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deck_review.schema.json",
+  "title": "Visualizer deck review",
+  "type": "object",
+  "required": ["status", "summary", "blocking_findings", "nonblocking_findings", "scores", "repair_instructions"],
+  "properties": {
+    "status": { "enum": ["pass", "revise", "fail"] },
+    "summary": { "type": "string" },
+    "blocking_findings": { "type": "array" },
+    "nonblocking_findings": { "type": "array" },
+    "scores": {
+      "type": "object",
+      "properties": {
+        "source_fidelity": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "academic_tone": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "density": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "visual_clarity": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "math_citations": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "html_functionality": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    },
+    "repair_instructions": { "type": "array" }
+  }
+}

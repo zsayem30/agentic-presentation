@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visual_plan.schema.json",
+  "title": "Visualizer visual plan",
+  "type": "object",
+  "required": ["visuals"],
+  "properties": {
+    "visuals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["visual_id", "slide_id", "visual_type", "purpose", "caption", "alt_text", "source_fact_ids"],
+        "properties": {
+          "visual_id": { "type": "string", "pattern": "^V[0-9]{3,}$" },
+          "slide_id": { "type": "string" },
+          "visual_type": { "enum": ["inline_svg", "table", "cards", "none"] },
+          "purpose": { "type": "string" },
+          "caption": { "type": "string" },
+          "alt_text": { "type": "string" },
+          "source_fact_ids": { "type": "array", "items": { "type": "string" } },
+          "svg": { "type": "string" },
+          "items": { "type": "array" }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

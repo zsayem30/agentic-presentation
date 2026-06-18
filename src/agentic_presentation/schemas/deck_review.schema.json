@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deck_review.schema.json",
+  "title": "Visualizer deck review",
+  "type": "object",
+  "required": ["status", "summary"],
+  "additionalProperties": true
+}

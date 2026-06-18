@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "agent-visualizer",
+  "share": "manual",
+  "autoupdate": "notify",
+  "instructions": ["AGENTS.md"],
+  "permission": {
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "agentic-presentation *": "allow",
+      "python -m agentic_presentation.cli *": "allow",
+      "python scripts/visualizer/prepare_visualizer_run.py*": "allow",
+      "python scripts/visualizer/validate_visualizer.py*": "allow",
+      "python scripts/visualizer/render_deck.py*": "allow"
+    },
+    "external_directory": "ask",
+    "task": "allow"
+  },
+  "command": {
+    "visualize": {
+      "description": "Run the schema-driven visualizer workflow for academic HTML decks.",
+      "agent": "agent-visualizer",
+      "template": "Run the visualizer workflow using this config path: $ARGUMENTS\n\nValidate with agentic-presentation validate, prepare with agentic-presentation prepare, create or repair fact_map.json/storyboard.json/visual_plan.json, render with agentic-presentation render, validate all artifacts, request reviewer feedback, and apply targeted repairs only."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "storyboard.schema.json",
+  "title": "Visualizer storyboard",
+  "type": "object",
+  "required": ["deck", "slides"],
+  "properties": { "deck": { "type": "object" }, "slides": { "type": "array", "minItems": 1 }, "warnings": { "type": "array" } },
+  "additionalProperties": true
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "visualizer/schemas/visualizer_config.schema.json",
+  "title": "A Small Traceable Academic Talk",
+  "slug": "mini-academic-talk",
+  "source_files": [
+    "examples/source/mini-academic-talk.md"
+  ],
+  "output_html": "examples/outputs/mini-academic-talk.html",
+  "audience": "academic audience",
+  "duration_minutes": 8,
+  "target_slide_count": 3,
+  "style": "warm-academic-deck",
+  "math": "mathjax-svg",
+  "max_words_per_slide": 75,
+  "max_bullets_per_slide": 5,
+  "require_citations": true,
+  "require_visual_caption": true,
+  "review_iterations": 2,
+  "build_root": "build/visualizer",
+  "allowed_external_assets": [
+    "google-fonts",
+    "mathjax-cdn"
+  ],
+  "validation": {
+    "fail_on_marketing_language": true,
+    "fail_on_missing_fact_ids": true,
+    "fail_on_uncaptioned_visuals": true,
+    "allow_appendix_over_density_limit": true
+  }
+}

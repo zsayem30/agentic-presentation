@@ -1,0 +1,54 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md",
+    "agent-wiki/.opencode/instructions.md"
+  ],
+  "permission": {
+    "bash": {
+      "*": "ask",
+      "python agent-wiki/scripts/wiki/lint.py*": "allow",
+      "python agent-wiki/scripts/wiki/contextualize.py*": "allow",
+      "python agent-wiki/scripts/wiki/scan_changes.py*": "allow",
+      "python agent-wiki/scripts/wiki/handoff_queue.py*": "allow",
+      "python agent-wiki/scripts/wiki/watch_handoffs.py*": "allow"
+    }
+  },
+  "agent": {
+    "wiki-curator": {
+      "description": "Maintains compact project memory in agent-wiki/wiki and structured registries in agent-wiki/knowledge.",
+      "mode": "primary",
+      "prompt": "{file:./agent-wiki/.agents/wiki-curator.md}",
+      "temperature": 0.1,
+      "color": "accent",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "ask",
+          "python agent-wiki/scripts/wiki/lint.py*": "allow",
+          "python agent-wiki/scripts/wiki/contextualize.py*": "allow",
+          "python agent-wiki/scripts/wiki/scan_changes.py*": "allow",
+          "python agent-wiki/scripts/wiki/handoff_queue.py*": "allow",
+          "python agent-wiki/scripts/wiki/watch_handoffs.py*": "allow"
+        }
+      }
+    }
+  },
+  "command": {
+    "contextualize": {
+      "description": "Load compact agent-wiki context for the current host-agent task.",
+      "agent": "agent-visualizer",
+      "template": "Use this compact context pack for the current task:\n\n!`python agent-wiki/scripts/wiki/contextualize.py --role implementer --project-root . --max-lines 180 $ARGUMENTS`"
+    },
+    "wiki-scan": {
+      "description": "Record a curator handoff from current host-project changes.",
+      "agent": "wiki-curator",
+      "template": "Record and summarize a curator handoff.\n\n!`python agent-wiki/scripts/wiki/scan_changes.py --project-root . --summary 'OpenCode wiki-scan handoff.' $ARGUMENTS`"
+    },
+    "wiki-lint": {
+      "description": "Run the agent-wiki lint gate and explain failures.",
+      "agent": "wiki-curator",
+      "template": "Run and interpret the agent-wiki lint gate:\n\n!`python agent-wiki/scripts/wiki/lint.py`"
+    }
+  }
+}

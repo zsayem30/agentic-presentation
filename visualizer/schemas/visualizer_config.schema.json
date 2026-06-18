@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visualizer_config.schema.json",
+  "title": "Visualizer run config",
+  "type": "object",
+  "required": [
+    "title",
+    "slug",
+    "source_files",
+    "output_html",
+    "audience",
+    "duration_minutes",
+    "target_slide_count",
+    "style",
+    "math",
+    "max_words_per_slide",
+    "max_bullets_per_slide",
+    "require_citations",
+    "require_visual_caption",
+    "review_iterations"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "source_files": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "output_html": { "type": "string", "pattern": "\\.html$" },
+    "audience": { "type": "string" },
+    "duration_minutes": { "type": "integer", "minimum": 1 },
+    "target_slide_count": { "type": "integer", "minimum": 1 },
+    "style": { "enum": ["warm-academic-deck"] },
+    "math": { "enum": ["none", "mathjax-svg"] },
+    "max_words_per_slide": { "type": "integer", "minimum": 20, "maximum": 160 },
+    "max_bullets_per_slide": { "type": "integer", "minimum": 1, "maximum": 8 },
+    "require_citations": { "type": "boolean" },
+    "require_visual_caption": { "type": "boolean" },
+    "review_iterations": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "build_root": { "type": "string" },
+    "allowed_external_assets": {
+      "type": "array",
+      "items": { "enum": ["google-fonts", "mathjax-cdn"] }
+    },
+    "agents": {
+      "type": "object",
+      "properties": {
+        "orchestrator": { "type": "string" },
+        "content_planner": { "type": "string" },
+        "html_builder": { "type": "string" },
+        "reviewer": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": { "type": ["boolean", "string", "number"] }
+    }
+  },
+  "additionalProperties": true
+}
