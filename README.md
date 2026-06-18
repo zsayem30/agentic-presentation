@@ -38,6 +38,11 @@ agentic-presentation init --profile opencode-agent-wiki
 - `opencode-agent-wiki`: optional project-memory overlay for projects that
   already use that subsystem.
 
+## Documentation
+
+- Read the source docs under `docs/` or build the Read the Docs site with Sphinx.
+- See `USER_PROMPT_GUIDE.md` for prompt-first OpenCode workflows.
+
 ## Architecture Boundary
 
 ```text
